@@ -8,13 +8,15 @@ import { Content as AboutText } from '../text/about.md';
 <Base title="About">
   <h1>About</h1>
   <AboutText />
-  <p>The best way to reach me is by <Email label="email" />.</p>
-  {SITE.links.length > 0 && (
-    <>
-      <h2>Elsewhere</h2>
-      <ul>
-        {SITE.links.map(({ label, href }) => <li><a href={href} rel="me">{label}</a></li>)}
-      </ul>
-    </>
-  )}
+
+  <h2>Get in touch</h2>
+  <p>
+    If you are working on something in this space and want to compare notes, I am easy to reach{' '}
+    {SITE.links.map(({ label, href }) => <>on <a href={href} rel="me">{label}</a>{' '}</>)}or by <Email label="email" />.
+  </p>
+  <p class="muted disclaimer">Views here are my own and do not represent my employer.</p>
 </Base>
+
+<style>
+  .disclaimer { font-size: 0.95rem; font-style: italic; }
+</style>

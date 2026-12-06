@@ -1,28 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
+import Email from '../components/Email.astro';
 import { SITE } from '../site.config';
 import { getPosts } from '../lib/posts';
+import { Content as HomeText } from '../text/home.md';
 
 const latest = (await getPosts()).slice(0, 5);
 ---
 
 <Base>
-  <p class="tagline">{SITE.tagline}</p>
+  <h1 class="tagline">{SITE.tagline}</h1>
+  <div class="intro"><HomeText /></div>
   <section>
-    <h2>Latest writing</h2>
+    <h2>Writing</h2>
     <PostList posts={latest} />
     <p class="ui"><a href="/writing/">All posts →</a></p>
+  </section>
+  <section>
+    <h2>Elsewhere</h2>
+    <p class="ui elsewhere">
+      {SITE.links.map(({ label, href }) => <><a href={href} rel="me">{label}</a> · </>)}<Email label="Email" />
+    </p>
   </section>
 </Base>
 
 <style>
   .tagline {
-    font-size: 1.6rem;
-    line-height: 1.4;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.35;
     letter-spacing: -0.01em;
-    margin: 1rem 0 3rem;
+    margin: 1rem 0 1.5rem;
   }
+  .intro { margin-bottom: 3rem; }
   h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.5rem; }
+  section { margin-bottom: 2.5rem; }
   section p { font-size: 0.95rem; }
 </style>
