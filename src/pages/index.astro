@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { SITE } from '../site.config';
+import { getPosts } from '../lib/posts';
+
+const latest = (await getPosts()).slice(0, 5);
+---
+
+<Base>
+  <p class="tagline">{SITE.tagline}</p>
+  <section>
+    <h2>Latest writing</h2>
+    <PostList posts={latest} />
+    <p class="ui"><a href="/writing/">All posts →</a></p>
+  </section>
+</Base>
+
+<style>
+  .tagline {
+    font-size: 1.6rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    margin: 1rem 0 3rem;
+  }
+  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.5rem; }
+  section p { font-size: 0.95rem; }
+</style>

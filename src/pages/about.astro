@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Email from '../components/Email.astro';
+import { SITE } from '../site.config';
+---
+
+<Base title="About">
+  <h1>About</h1>
+  <p>I'm {SITE.name}. This is where I write.</p>
+  <p>The best way to reach me is by <Email label="email" />.</p>
+  {SITE.links.length > 0 && (
+    <>
+      <h2>Elsewhere</h2>
+      <ul>
+        {SITE.links.map(({ label, href }) => <li><a href={href} rel="me">{label}</a></li>)}
+      </ul>
+    </>
+  )}
+</Base>
