@@ -9,6 +9,23 @@ A small, fast static site built with [Astro](https://astro.build). Posts are Mar
 
 Light and dark mode follow the visitor's system setting. The toggle in the header overrides it and remembers the choice. An RSS feed (`/rss.xml`) and a sitemap are generated automatically.
 
+## Editing from your browser (no tools needed)
+
+Every change below can be made on github.com. When you commit, the site rebuilds and is live in about a minute.
+
+1. Open the file on github.com, e.g. `github.com/ajreling/website/blob/main/src/text/about.md`.
+2. Click the **pencil icon** (Edit this file).
+3. Make your changes, then click **Commit changes…**. Leave "Commit directly to the main branch" selected and click **Commit changes**.
+4. Check progress in the **Actions** tab. A green check means it's live.
+
+| What | File |
+| --- | --- |
+| Home page one-liner, name, profile links | `src/site.config.ts` |
+| About page text | `src/text/about.md` |
+| Posts | `src/content/posts/*.md` |
+
+**Writing a post:** open `src/content/posts/my-first-post.md`. It is a draft, so it isn't on the site. Replace the text, update `title`, `description` and `date`, change `draft: true` to `draft: false`, and commit. For more posts, open the `src/content/posts` folder, click **Add file → Create new file**, name it something like `my-next-idea.md` (the name becomes the web address), and paste in the top section from an existing post.
+
 ## Adding a new post
 
 1. Create a Markdown file in `src/content/posts/`. The file name becomes the URL, so `src/content/posts/my-first-idea.md` is published at `/writing/my-first-idea/`.
@@ -52,7 +69,7 @@ npm run preview    # serve the production build
 ## Personalizing
 
 - **Name, tagline, email and links:** `src/site.config.ts`
-- **About page bio:** `src/pages/about.astro`
+- **About page text:** `src/text/about.md`
 - **Colors and fonts:** CSS variables at the top of `src/styles/global.css`
 
 ## Deployment (GitHub Pages and a custom domain)
