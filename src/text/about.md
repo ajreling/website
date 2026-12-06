@@ -10,7 +10,7 @@ I started in application support for a utility's billing and revenue systems. Th
 
 From there I spent about a decade in IT infrastructure. Networks, Linux and Windows identity, directory services, hypervisors, load balancers, configuration management and the rest of the plumbing a company depends on. That background shapes how I do security. I know how the systems actually work, so I can tell which controls will hold and which ones only look good on paper.
 
-For the last several years my focus has been security. I built a security program from the ground up, covering cloud and identity security across Azure, AWS and on-premises infrastructure, detection engineering and incident response, penetration testing and architecture review.
+For the last several years my focus has been security. I built a security program from the ground up, covering cloud and identity security across major cloud providers and on-premises infrastructure, detection engineering and incident response, penetration testing and architecture review.
 
 Lately most of my time goes into AI agents for security operations. My team runs agents in production that triage alerts, correlate signals across identity and cloud logs and close cases that meet the evidence bar. I designed them around a few rules.
 
