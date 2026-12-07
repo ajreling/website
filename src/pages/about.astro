@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Email from '../components/Email.astro';
 import { SITE } from '../site.config';
-import { Content as AboutText } from '../text/about.md';
+import { Content as AboutText, frontmatter } from '../text/about.md';
 ---
 
-<Base title="About">
+<Base title="About" description={frontmatter.description}>
   <h1>About</h1>
   <AboutText />
 

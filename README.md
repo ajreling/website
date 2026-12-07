@@ -20,7 +20,8 @@ Every change below can be made on github.com. When you commit, the site rebuilds
 
 | What | File |
 | --- | --- |
-| Home page one-liner, name, profile links | `src/site.config.ts` |
+| Home page (everything on it except the post list) | `src/text/home.md` |
+| Site-wide description, name, profile links | `src/site.config.ts` |
 | About page text | `src/text/about.md` |
 | Posts | `src/content/posts/*.md` |
 
@@ -68,7 +69,8 @@ npm run preview    # serve the production build
 
 ## Personalizing
 
-- **Name, tagline, email and links:** `src/site.config.ts`
+- **Home page text:** `src/text/home.md` (the post list appears where it says `<!-- post list renders here -->`)
+- **Name, default description, email and links:** `src/site.config.ts`
 - **About page text:** `src/text/about.md`
 - **Colors and fonts:** CSS variables at the top of `src/styles/global.css`
 

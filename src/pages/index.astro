@@ -1,32 +1,30 @@
 ---
+// The home page is src/text/home.md, rendered as written.
+// The post list is inserted where that file says <!-- post list renders here -->.
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import Email from '../components/Email.astro';
-import { SITE } from '../site.config';
 import { getPosts } from '../lib/posts';
-import { Content as HomeText } from '../text/home.md';
+import { frontmatter, compiledContent } from '../text/home.md';
+
+const MARKER = '<!-- post list renders here -->';
+const html = await compiledContent();
+const [before, after = ''] = html.split(MARKER);
+if (!html.includes(MARKER)) throw new Error(`src/text/home.md is missing the ${MARKER} line`);
 
 const latest = (await getPosts()).slice(0, 5);
 ---
 
-<Base>
-  <h1 class="tagline">{SITE.tagline}</h1>
-  <div class="intro"><HomeText /></div>
-  <section>
-    <h2>Writing</h2>
+<Base description={frontmatter.description}>
+  <div class="home">
+    <Fragment set:html={before} />
     <PostList posts={latest} />
-    <p class="ui"><a href="/writing/">All posts →</a></p>
-  </section>
-  <section>
-    <h2>Elsewhere</h2>
-    <p class="ui elsewhere">
-      {SITE.links.map(({ label, href }) => <><a href={href} rel="me">{label}</a> · </>)}<Email label="Email" />
-    </p>
-  </section>
+    <p class="ui all-posts"><a href="/writing/">All posts →</a></p>
+    <Fragment set:html={after} />
+  </div>
 </Base>
 
 <style>
-  .tagline {
+  .home :global(h1) {
     font-family: var(--font-body);
     font-weight: 400;
     font-size: 1.75rem;
@@ -34,8 +32,12 @@ const latest = (await getPosts()).slice(0, 5);
     letter-spacing: -0.01em;
     margin: 1rem 0 1.5rem;
   }
-  .intro { margin-bottom: 3rem; }
-  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.5rem; }
-  section { margin-bottom: 2.5rem; }
-  section p { font-size: 0.95rem; }
+  .home :global(h2) {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 3rem 0 0.5rem;
+  }
+  .all-posts { font-size: 0.95rem; }
 </style>

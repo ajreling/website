@@ -1,4 +1,5 @@
 ---
+description: Security and IT practitioner focused on safe autonomy for AI agents.
 # ABOUT PAGE: edit the text below the second --- line, then commit.
 # Lines starting with # up here are notes for you and never appear on the site.
 # The "Get in touch" section is added automatically from src/site.config.ts.
