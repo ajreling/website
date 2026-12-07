@@ -1,7 +1,7 @@
 ---
 title: Bounded autonomy for AI agents
 description: A simple model for letting AI agents do real work without handing them the keys.
-date: 2026-12-07
+date: 2026-12-06
 tags: [ai-agents, ai-security, governance]
 ---
 

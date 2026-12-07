@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Inter, Helvetica, Arial, sans-serif">
+  <rect width="800" height="420" rx="12" fill="#ffffff"/>
+  <text x="30" y="44" font-size="20" font-weight="700" fill="#1f2937">Every action takes the same path</text>
+  <text x="30" y="68" font-size="13" fill="#6b7280">Four checks in code before an agent touches anything, and a record of each one</text>
+  <defs>
+    <marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+  <g text-anchor="middle">
+    <rect x="20" y="110" width="108" height="64" rx="8" fill="#f5f3ff" stroke="#a78bfa"/>
+    <text x="74" y="138" font-size="13.5" font-weight="700" fill="#1f2937">Agent</text>
+    <text x="74" y="157" font-size="12" fill="#4b5563">decides</text>
+
+    <rect x="150" y="110" width="118" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="209" y="136" font-size="13.5" font-weight="700" fill="#1f2937">Allowed?</text>
+    <text x="209" y="155" font-size="11.5" fill="#4b5563">least access</text>
+
+    <rect x="290" y="110" width="118" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="349" y="136" font-size="13.5" font-weight="700" fill="#1f2937">Same subject?</text>
+    <text x="349" y="155" font-size="11.5" fill="#4b5563">stable IDs</text>
+
+    <rect x="430" y="110" width="118" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="489" y="136" font-size="13.5" font-weight="700" fill="#1f2937">Sure enough?</text>
+    <text x="489" y="155" font-size="11.5" fill="#4b5563">evidence bar</text>
+
+    <rect x="570" y="110" width="98" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="619" y="136" font-size="13.5" font-weight="700" fill="#1f2937">Live?</text>
+    <text x="619" y="155" font-size="11.5" fill="#4b5563">earned mode</text>
+
+    <rect x="690" y="110" width="90" height="64" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="735" y="147" font-size="13.5" font-weight="700" fill="#1f2937">Act</text>
+  </g>
+  <g stroke="#6b7280" stroke-width="2">
+    <line x1="128" y1="142" x2="146" y2="142" marker-end="url(#g)"/>
+    <line x1="268" y1="142" x2="286" y2="142" marker-end="url(#g)"/>
+    <line x1="408" y1="142" x2="426" y2="142" marker-end="url(#g)"/>
+    <line x1="548" y1="142" x2="566" y2="142" marker-end="url(#g)"/>
+    <line x1="668" y1="142" x2="686" y2="142" marker-end="url(#g)"/>
+  </g>
+  <!-- failure paths -->
+  <g stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" fill="none">
+    <line x1="209" y1="174" x2="209" y2="226" marker-end="url(#r)"/>
+    <path d="M349,174 V200 H419 V226" marker-end="url(#r)"/>
+    <path d="M489,174 V200 H419" />
+    <line x1="619" y1="174" x2="619" y2="226" marker-end="url(#g)" stroke="#6b7280"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="150" y="230" width="118" height="44" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="209" y="257" font-size="13" font-weight="600" fill="#b91c1c">Refuse</text>
+    <rect x="334" y="230" width="170" height="44" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="419" y="257" font-size="13" font-weight="600" fill="#b45309">Escalate to a person</text>
+    <rect x="560" y="230" width="118" height="44" rx="8" fill="#f3f4f6" stroke="#d1d5db"/>
+    <text x="619" y="257" font-size="13" font-weight="600" fill="#374151">Record only</text>
+  </g>
+  <text x="630" y="210" font-size="11" fill="#6b7280">shadow</text>
+  <!-- audit -->
+  <rect x="20" y="320" width="760" height="44" rx="8" fill="#f3f4f6" stroke="#d1d5db"/>
+  <text x="400" y="347" font-size="13" fill="#374151" text-anchor="middle">Hash-chained audit log of every decision, check and outcome</text>
+  <g stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="3 3">
+    <line x1="74" y1="174" x2="74" y2="320"/>
+    <line x1="209" y1="274" x2="209" y2="320"/>
+    <line x1="419" y1="274" x2="419" y2="320"/>
+    <line x1="619" y1="274" x2="619" y2="320"/>
+    <line x1="735" y1="174" x2="735" y2="320"/>
+  </g>
+  <text x="400" y="396" font-size="12.5" fill="#6b7280" text-anchor="middle">A failed check never falls through to the next one. It ends the path.</text>
+</svg>
